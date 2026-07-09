@@ -746,3 +746,66 @@ If adopted, this rule would live in `governance.md` alongside ER-002,
 since it constrains how ER-002 gets applied rather than recording a
 specific design decision — not yet written there, recorded here first,
 same discipline as everything else tonight.
+
+## DR-024 — Multi-actor attack: "The Honest Split-Brain" — closed by DR-020's cross-actor consistency protocol, at a real cost (2026-07-09)
+
+**The attack:** Vendor submits R1. Reviewer runs Gates 1-2 against R1:
+PASS. Vendor fixes an unrelated defect, producing R2. Release Manager
+correctly declares R2 the release candidate. Reviewer refuses to redo
+Gates 1-2, judging "nothing relevant changed." Gate 3 runs fresh against
+R2. Auditor certifies: every individual Gate's evidence is genuine,
+sign-off is genuine, nobody acted dishonestly or violated an explicit
+rule in isolation — yet the resulting Certification mixes evidence from
+R1 (Gates 1-2) and R2 (Gate 3, and the declared boundary itself).
+
+**The explicit architectural question this was designed to answer:**
+does SRCF define a cross-actor consistency protocol, or only per-actor
+correctness that's hoped to compose?
+
+**Answer: a consistency protocol already exists — DR-020.** The Boundary
+Drift rule ("All Evidence and Findings within a single Certification
+SHALL reference the same Certification Boundary the Certification itself
+declares") isn't scoped to any single actor's responsibility; it's a
+global invariant over the Certification as a shared object, the same
+shape as a distributed-systems consistency check that doesn't care
+whether any individual node behaved reasonably from its own local
+vantage point. The moment the Certification's declared boundary becomes
+R2, Gates 1-2's R1-sourced evidence violates this rule regardless of how
+reasonable the Reviewer's local judgment was. The false certification
+does not slip through.
+
+**The real cost, stated honestly rather than declared a clean win.**
+DR-020 has no exception for "judged out of scope." It invalidates Gates
+1-2 unconditionally "until reconciled," with reconciliation currently
+meaning full re-verification — there is no adopted mechanism to
+distinguish "genuinely stale" from "provably still valid despite the
+boundary shift." That distinction is precisely DR-010/DR-015's job
+(blast radius, evidence reuse), and it remains backlog. Today's rule
+correctly prevents the false certification at the cost of giving the
+Reviewer's entirely-plausible, possibly-correct shortcut no principled
+path to be sanctioned even when it's right. A rule this strict with no
+defined escape hatch is exactly what real teams quietly route around
+under deadline pressure — that routing-around is the institutional-drift
+failure mode this attack actually describes.
+
+**A second, independent line of defense, found by accident:** DR-020's
+own Sign-off strengthening ("a sign-off SHALL reference the specific Gate
+outcomes reviewed"), written for an unrelated reason (Sign-off Abuse,
+DR-020), also helps here. An Auditor forced to enumerate which Gate
+outcomes they reviewed, against which evidence, is more likely to notice
+Gates 1-2 cite R1 while the Certification declares R2 than an Auditor who
+only signs a summary. Not airtight — still depends on the Auditor
+actually looking — but a second layer, composing from a rule written for
+a different scenario entirely.
+
+**Not new grounds for promoting DR-010, held to the same bar as before.**
+This is the third hostile scenario (after Evidence Reuse Abuse in DR-020
+and Evidence Resurrection in DR-021) that resolves cleanly once
+DR-010/DR-015's model is applied. Three hypothetical scenarios pointing
+the same direction is still not the independent, real-world, repeated
+application the standing rule requires, however tempting it is to treat
+three as enough. Holding the line here is the more honest outcome than
+promoting on the strength of a good argument alone.
+
+Not yet written into `certification.md` — recorded here as confirmation
+of an existing rule's scope, not as a new rule.
