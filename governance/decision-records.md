@@ -1034,3 +1034,91 @@ well-chosen, not merely untested until now.
 
 Not yet written into `evidence.md` or `certification.md` — recorded here
 first, same discipline as everything else tonight.
+
+**Synthesis, drawing only on the two fixes already stated above, not new
+substance:** this isn't "there is no single release." It's that the
+certifiable object is a single resolved system state, which may be
+composed of code, artifacts, manifests, dependencies, infrastructure, and
+runtime configuration — a scope clarification exposed by SaaS/deployment
+models, not a new axiom.
+
+## DR-028 — Central design philosophy candidate: certification integrity as a continuous invariant, not a mutable record (2026-07-09)
+
+**Proposed framing:** "Certification is not an event. It is an integrity
+invariant maintained throughout the release lifecycle." Offered as a
+unifying explanation for why DR-014 through DR-027 all exist — each
+protects the same underlying question ("can I still trust that this
+certification accurately describes the thing being released") at a
+different lifecycle stage.
+
+**The structural observation is accurate**, checked against the actual
+sequence rather than accepted on the strength of the framing alone:
+Boundary (DR-014), Boundary Drift (DR-020), Rationale Laundering
+(DR-022), Cross-Document Consistency (DR-026), the axiom test itself
+(DR-027) — none of these expanded what SRCF tries to certify. Each asked
+whether the same original claim (this specific state satisfies these
+requirements) could silently stop being trustworthy without anyone
+noticing, at a different point in the pipeline. That pattern is real, not
+retrofitted after the fact.
+
+**One precise correction before this becomes a north star, not a
+rejection of the idea:** "not an event... maintained throughout the
+lifecycle" must be read as certification *validity* being continuously
+monitored, not the certification *record* being continuously mutated.
+The record itself is explicitly immutable once issued —
+[`lifecycle.md`](../docs/lifecycle.md)'s Post-Release Hardening:
+"archived as-is — not rewritten retroactively — and the next release
+starts from a fresh copy" — the same principle this very file's own
+header applies to itself. Read the other way, "maintained throughout the
+lifecycle" would mean the certification record gets edited as reality
+changes, silently contradicting that already-adopted immutability
+principle.
+
+**Corrected framing, same underlying insight, consistent with what's
+already adopted:**
+
+> Certification is an immutable claim about a specific Certification
+> Boundary. The release lifecycle exists to preserve the truth of that
+> claim — or to make it objectively detectable when the claim is no
+> longer true.
+
+**The north star this converges on, verified against four already-written
+mechanisms rather than accepted on the strength of the phrasing alone:**
+
+> History is preserved. Validity is evaluated. New truth produces new
+> records, not revised history.
+
+- Boundary Drift (DR-020) doesn't rewrite evidence; its exact words are
+  "invalidates that Gate's outcome until reconciled."
+- Rationale Laundering (DR-022) doesn't update old reasoning; its exact
+  rule is "SHALL be treated as a new conceptual Design Rationale record."
+- Cross-Document Consistency (DR-026/ER-003) doesn't silently reinterpret
+  existing SHALLs; its mechanism is "promotion is blocked until
+  reconciled."
+- Post-Release Hardening (`lifecycle.md`) archives the certification
+  rather than editing it after the fact — "archived as-is... not
+  rewritten retroactively," verbatim.
+
+Four independently-written mechanisms, for four different reasons, all
+resolving to the same shape. That convergence — not the elegance of the
+sentence — is what earns this framing the "north star" label: **SRCF
+preserves the integrity of certification by preserving the integrity of
+history.**
+
+**Why this matters as a philosophy statement, not just a technicality:**
+every real gap found this session — Boundary Drift, Rationale Laundering,
+Cross-Document Consistency, feature-flag-dependent behavior — was a
+version of the same failure mode: something that *looks* like it
+preserves the original claim while actually, silently, changing what's
+true underneath it. A philosophy statement that itself blurred "immutable
+record" with "continuously mutated record" would be exactly that failure
+mode, one layer up, inside the sentence trying to summarize the lesson.
+Correcting it here applies the session's central finding to the sentence
+attempting to name that finding.
+
+**Evidentiary weight, stated plainly, same standard as DR-016:** this is
+a synthesis of already-adopted material (the archival/immutability
+principle predates tonight; "the same invariant recurs at every lifecycle
+stage" is a real but descriptive observation, not independently validated
+across multiple real releases). Strong as an organizing narrative for
+this repository; not claimed as more certain than that.
