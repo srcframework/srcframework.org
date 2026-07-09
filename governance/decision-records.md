@@ -752,6 +752,66 @@ since it constrains how ER-002 gets applied rather than recording a
 specific design decision — not yet written there, recorded here first,
 same discipline as everything else tonight.
 
+## DR-023 — Specification minimization attack: "Compliant by Fragmentation" — already closed, by composition of three separate rules (2026-07-09)
+
+**Note on this record's own history:** this attack was fully reasoned
+through in conversation and announced as written, but the edit was never
+actually made — a commit later claimed "Add DR-009 through DR-023" while
+this record didn't exist anywhere in the file. Caught while investigating
+an unrelated issue, several commits later. Recorded here now, with the
+gap acknowledged rather than quietly backfilled as if it had always been
+present.
+
+**The attack:** construct a Certification where Requirement A is
+evidenced by Artifact A (from Build X), Requirement B by Artifact B (from
+Build Y), Requirement C by Artifact C (from Build Z) — every SHALL
+individually, genuinely satisfied — but no single release ever actually
+satisfied A, B, and C together. Nothing is forged; the certified object
+never existed as one coherent artifact.
+
+**Verdict: already closed** — but unlike every prior "already closed"
+finding, this one isn't answered by a single sentence. It's closed by
+three separately-written rules, from three different rounds, composing
+together to cover an attack none of them was individually written to
+anticipate:
+
+1. **DR-014** establishes that a Certification declares exactly one
+   Certification Boundary — not one per Gate, one for the whole
+   Certification.
+2. **DR-020**'s Boundary Drift rule (originally written for a simpler
+   two-artifact mismatch): "All Evidence and Findings within a single
+   Certification SHALL reference the same Certification Boundary the
+   Certification itself declares." Scoped at the Certification level,
+   not Gate-internal consistency — so even if each of Gate A/B/C is
+   internally self-consistent (its own evidence genuinely matches its
+   own claimed build), citing Build Y for Gate B and Build Z for Gate C
+   still violates this rule the moment the Certification as a whole has
+   declared one boundary (Build X).
+3. **DR-021**'s canonical-identifier rule closes the obvious escape
+   hatch: declaring a vague, composite "boundary" (e.g. "v3.2 release,"
+   not resolvable to one specific commit) to paper over the fact that no
+   single build actually satisfies everything — a Certification Boundary
+   "SHALL be expressed using exactly one canonical, resolvable
+   identifier," which a composite of three builds cannot honestly
+   provide.
+
+**What this doesn't cover, stated plainly rather than overclaimed:**
+these rules make the violation *detectable and defined* — they don't
+prevent someone from lying about which boundary an artifact actually
+came from. If a verifier doesn't actually check evidence provenance
+against the declared boundary, mislabeled evidence could still slip
+through. That's a verification-rigor problem, not a specification gap —
+the same distinction as Certification vs. Release Decision: the
+framework can define what correct looks like and make it checkable; it
+can't force anyone to actually check.
+
+**Why this is a stronger result than a single-sentence closure:** this
+required composing rules written independently, in different rounds of
+the same night, for different original purposes, and finding they
+compose correctly under a harder attack than any of them was designed
+for. That's a better signal about the model's coherence than finding
+another isolated gap would have been.
+
 ## DR-024 — Multi-actor attack: "The Honest Split-Brain" — closed by DR-020's cross-actor consistency protocol, at a real cost (2026-07-09)
 
 **The attack:** Vendor submits R1. Reviewer runs Gates 1-2 against R1:
