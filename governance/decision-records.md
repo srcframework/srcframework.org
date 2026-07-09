@@ -1122,3 +1122,94 @@ principle predates tonight; "the same invariant recurs at every lifecycle
 stage" is a real but descriptive observation, not independently validated
 across multiple real releases). Strong as an organizing narrative for
 this repository; not claimed as more certain than that.
+
+## DR-029 — Observer-effect attack: Goodhart's Law — genuine limitation, structurally concentrated rather than closed (2026-07-09)
+
+**The attack:** a vendor with full knowledge of SRCF's evaluation
+criteria optimizes engineering effort toward producing the specific
+evidence a certifier will check, rather than toward the underlying
+property that evidence is meant to demonstrate. No fraud, no
+falsification, every SHALL individually satisfied — but the certification
+process itself distorts the behavior it measures. "When a measure becomes
+a target, it ceases to be a good measure."
+
+**Honest answer, worked through rather than asserted: this cannot be
+fully closed.** Every certification framework — ISO, SOC 2, PCI, any
+framework based on checkable evidence rather than exhaustive omniscient
+inspection — has this property, structurally: certification operates on
+evidence *about* a claim, and any evidence-to-claim relationship can in
+principle be optimized toward independently of the claim itself, the
+moment the criteria are known in advance. This is not a wording gap a new
+SHALL closes. Naming it precisely is more honest than pretending
+otherwise.
+
+**Where SRCF's actual architecture does better than a naive checklist —
+specifically, not vaguely.** Goodhart's Law bites hardest when a *measure*
+is used as a *proxy* for something broader than what it literally
+measures (test coverage % standing in for code quality is the classic
+case — gameable, because coverage and quality are correlated, not
+identical). SRCF's Invariant discipline already pushes against this,
+without having been designed for this purpose:
+[`evidence.md`](../docs/evidence.md)'s own example Invariant is "PHI
+never appears in redacted output" — not "the redaction system is high
+quality." A Verifiable Gate's evidence is required to directly,
+reproducibly prove the stated Invariant itself, not something merely
+correlated with it. When an Invariant is scoped this precisely, "gaming
+the evidence" and "actually satisfying the Invariant" collapse into the
+same act. There is no gap left to exploit.
+
+**Where the irreducible risk actually concentrates, and why that's not a
+coincidence.** The vulnerability doesn't spread evenly across the model.
+It concentrates in exactly two places: (1) an Invariant scoped too
+broadly or vaguely, so its evidence only proves a narrow slice of what's
+actually claimed (a genuine proxy gap), and (2) Review Gates, where
+"evidence" is documented human judgment, and a vendor can optimize for
+*what will read as convincing to a reviewer* rather than for the
+underlying property. SRCF's own architecture (DR-009/DR-011) already
+treats Review Gates as structurally lower-trust than Verifiable Gates —
+never resolving from evidence alone, always requiring documented,
+attributable reasoning (DR-020's Reviewer Authority and sign-off
+enumeration rules add further scrutiny specifically here). That's not
+coincidental relative to this attack: the framework already routes its
+highest-trust treatment toward precisely-checkable Invariants and its
+most scrutinized treatment toward the one evidence class most exposed to
+observer-effect gaming, without ever having been built with Goodhart's
+Law in mind. The two-tier trust model happens to track the two-tier risk.
+
+**What's genuinely missing — guidance, not a mechanical rule, because
+this part can't be mechanical.** Nothing currently distinguishes an
+Invariant that's *equivalent to* the property being claimed from one that
+merely *correlates with* it. `certification.md`'s process step 1 only
+requires an Invariant be defined "precisely enough that a pass/fail call
+can be made" — a narrow, gameable proxy can also satisfy that bar.
+Whether an Invariant is a genuine equivalence or a disguised proxy is a
+domain-expertise judgment call made when the Invariant is *written*, not
+something checkable after the fact by any SHALL. Same category of finding
+as DR-023's "verification rigor, not a specification gap" — one layer
+earlier: not "did anyone check the evidence," but "was the Invariant
+itself designed well enough that checking its evidence means anything."
+
+> When defining an Invariant (`certification.md` step 1), prefer a
+> statement that is *equivalent to* the property being certified over
+> one that merely *correlates with* it. If the Invariant's evidence could
+> be satisfied while the underlying property people actually care about
+> is false, the Invariant is a proxy, not a claim, and should be rescoped
+> or explicitly flagged as a proxy with its known gap stated.
+
+**Verdict — a third disposition, distinct from every prior one this
+session, naming a fourth disposition alongside "already closed," "real
+gap," and "deferred by design":** **Intrinsic Limitation** — the
+framework cannot eliminate this class of risk because it arises from the
+nature of evidence-based certification itself, not from an SRCF defect.
+Structurally concentrated rather than evenly distributed, partially
+mitigated by existing architecture for reasons that weren't originally
+designed to mitigate it. Consistent with, and sharper than, the framing
+that SRCF
+certifies process integrity rather than software quality: SRCF certifies
+that *stated* claims are honestly evidenced — it cannot certify that the
+claims chosen were the *right* ones to make, and no evidence-based
+certification framework can, without ceasing to be an auditor of stated
+claims and becoming an all-seeing inspector instead.
+
+Not yet written into `certification.md` — recorded here as an
+acknowledged, permanent limitation, not a defect awaiting a fix.
