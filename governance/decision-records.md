@@ -189,15 +189,10 @@ distinction would have mattered.
 Logged to [`roadmap.md`](../docs/roadmap.md) rather than written into
 `evidence.md` itself.
 
-**Design constraint added, citing DR-024 (2026-07-09):** whatever form
-Evidence Reuse eventually takes, it SHALL define objective, independently
-verifiable conditions under which prior evidence remains valid for a new
-Certification Boundary — not discretionary reviewer judgment ("nothing
-relevant changed"). DR-020's Boundary Drift rule already establishes
-evidence-boundary consistency as a global invariant that doesn't depend
-on any individual actor's judgment; a reuse mechanism built on subjective
-assessment would quietly reopen exactly the gap DR-020 closes. See DR-024
-for the multi-actor scenario that surfaced this constraint.
+**See DR-025 for a design constraint on this proposal's eventual
+promotion**, added 2026-07-09 — recorded as its own entry, not an
+in-place edit to this one, since it introduces substance this record
+didn't originally contain.
 
 ## DR-011 — Correction to DR-009: gate outcome model stays unified; Verifiable/Review distinguishes justification basis, not outcome eligibility (2026-07-09)
 
@@ -819,3 +814,33 @@ promoting on the strength of a good argument alone.
 
 Not yet written into `certification.md` — recorded here as confirmation
 of an existing rule's scope, not as a new rule.
+
+## DR-025 — Design constraint on DR-010's eventual promotion: objective criteria, not discretionary judgment (2026-07-09)
+
+**Self-correction, recorded plainly rather than silently fixed.** This
+constraint was first written as an in-place addition to DR-010 itself.
+Checked against DR-022's own citation requirement — an amendment must
+cite a *prior, already-adopted* decision it merely illustrates — and it
+failed that test: DR-010's original text never contained this
+constraint, so citing DR-024 didn't establish an amendment, it
+rationalized adding new substance to an existing record. That's exactly
+what DR-022 exists to prevent, applied to something written twenty
+minutes earlier in the same session. Moved here as its own entry;
+DR-010's original text is restored, with only a pointer left behind.
+
+**The constraint itself:** whatever form Evidence Reuse eventually
+takes (DR-010/DR-015), it SHALL define objective, independently
+verifiable conditions under which prior evidence remains valid for a new
+Certification Boundary — not discretionary reviewer judgment ("nothing
+relevant changed"). DR-020's Boundary Drift rule already establishes
+evidence-boundary consistency as a global invariant that doesn't depend
+on any individual actor's judgment; a reuse mechanism built on subjective
+assessment would quietly reopen exactly the gap DR-020 closes.
+
+**Origin:** DR-024's "Honest Split-Brain" scenario — a Reviewer's
+plausible, possibly-correct judgment that "nothing relevant changed" is
+exactly the kind of subjective basis this constraint forecloses as a
+foundation for reuse, even when the judgment happens to be right.
+
+This record constrains DR-010's future design; it does not promote
+DR-010 itself, which remains backlog per its own unchanged reasoning.
