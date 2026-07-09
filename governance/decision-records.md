@@ -904,3 +904,62 @@ foundation for reuse, even when the judgment happens to be right.
 
 This record constrains DR-010's future design; it does not promote
 DR-010 itself, which remains backlog per its own unchanged reasoning.
+
+## DR-026 — Cross-document consistency attack: "Mutually Satisfiable, Globally Impossible" — real gap, proposing ER-003 (2026-07-09)
+
+**The attack, generalized:** two normative SHALL statements, each
+individually correct and individually reviewed, can be mutually
+impossible once composed — e.g. one document requiring evidence be
+preserved whenever possible, another requiring all evidence be
+invalidated on any boundary change. Neither document is wrong in
+isolation. Together they are.
+
+**This is not hypothetical for this repository — it already exists at
+the rationale layer.** DR-020's Boundary Drift rule ("SHALL reference the
+same Certification Boundary... invalidates that Gate's outcome until
+reconciled") and DR-010/DR-025 (Evidence Reuse, still backlog, but
+already constrained to require *some* form of continued validity) are in
+active tension right now — DR-025 exists specifically because DR-020
+alone, promoted without qualification, is stricter than real practice
+can sustain. If DR-020 were promoted into `certification.md` and DR-010
+were later promoted into `evidence.md`, on different days, without
+cross-checking, the result would be exactly this attack's scenario. Not
+speculative — latent in this file today.
+
+**Checked directly: no existing rule catches this.** `governance.md`
+covers product-neutral language (ER-001) and amendment-vs-new-record
+(ER-002). DR-003 governs precision of a single requirement, not
+consistency against others. **Outcome B: real gap.**
+
+**Proposed fix — ER-003, promotion consistency check:**
+
+> Before any Design Rationale record is promoted into a normative
+> document, the promoting editor SHALL check the resulting normative
+> text against every other currently-adopted normative SHALL statement
+> for a scenario in which both cannot be simultaneously satisfied. If
+> one exists, promotion is blocked until reconciled — by narrowing one
+> requirement's scope, by stating explicit precedence between them, or
+> by promoting both together with the reconciliation made explicit in
+> the normative text itself.
+
+Scoped deliberately to what a single-maintainer project can actually
+do — a required check performed by the promoting editor, not an
+institutional review board `governance.md` already says doesn't exist
+yet ("a contribution model... is future work"). Generalizing this into a
+multi-reviewer process is exactly the kind of thing that future
+contribution model would need to define; not designed here, in the
+abstract, ahead of having outside contributors to design it for.
+
+**Concrete first application, not deferred:** DR-020 and DR-010/DR-025
+are the test case. Under this rule, DR-020 cannot be promoted into
+`certification.md` in isolation — it would need to be promoted alongside
+either DR-010's eventual reuse mechanism (once it clears its own
+promotion bar) or an explicit interim statement that reuse isn't yet
+defined and all evidence is invalidated on boundary change until it is.
+That reconciliation requirement didn't exist before this record.
+
+Not yet written into `governance.md` as ER-003 — recorded here first,
+same discipline as every other rule tonight, though this one has more
+immediate grounding than most: it isn't waiting for a hypothetical future
+violation, it's already describing a real, present tension between two
+records in this file.
