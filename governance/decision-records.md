@@ -963,3 +963,74 @@ same discipline as every other rule tonight, though this one has more
 immediate grounding than most: it isn't waiting for a hypothetical future
 violation, it's already describing a real, present tension between two
 records in this file.
+
+## DR-027 — Axiom-level attack: "There Is No Single Release" — Certification Boundary generalizes for most cases, two real gaps found (2026-07-09)
+
+**The question:** does SRCF's Certification Boundary axiom (DR-014: "a
+specific, frozen, identified state") correspond to a real object across
+the software industry, or only to atomic, single-artifact releases (a
+desktop installer, a firmware image)? Tested against rolling deployment,
+canary releases, blue/green deployment, feature flags, and
+independently-deployed microservices.
+
+**Rolling deployment — generalizes, no gap.** The Certification Boundary
+is the artifact/manifest being rolled out — a specific, frozen state.
+"Rolling" describes *how* Go-Live happens ([`lifecycle.md`](../docs/lifecycle.md)),
+not what the boundary identifies. A gradual rollout doesn't make the
+thing being rolled out any less specific or frozen.
+
+**Canary and blue/green — generalizes, no gap, already explicitly
+supported.** Two boundaries active simultaneously (the stable version,
+the canary/green version) are already accommodated by DR-023's
+"(Certification Boundary, Scope) pair" model, which explicitly permits
+multiple valid certifications to coexist rather than requiring exactly
+one system-wide certification at a time.
+
+**Feature flags — real gap.** A Certification Boundary defined purely as
+a commit SHA does not capture runtime-configurable behavior. If a Gate's
+Invariant depends on a feature flag's value, the same commit SHA can
+produce different actual behavior depending on flag state at any given
+moment — directly violating DR-019/DR-021's "resolves to exactly the
+same specific state independent of when it is read." The axiom (a
+boundary identifies one frozen state) is sound; the *scope of what counts
+as state* was implicitly too narrow.
+
+> A Certification Boundary SHALL include the state of any runtime
+> configuration a Gate's Invariant depends on (e.g. feature flag values),
+> not only the artifact/commit identifier. A Gate whose Invariant depends
+> on configurable behavior not captured by the Boundary does not satisfy
+> the boundary-stability requirement.
+
+**Independently-deployed microservices — ambiguous, not a real gap once
+clarified, but the existing wording invites the wrong reading.** DR-021
+says a boundary "SHALL be expressed using exactly one canonical,
+resolvable identifier (e.g. a commit SHA)." Read narrowly, this suggests
+one repo, one commit — which would genuinely exclude multi-service
+systems. But nothing in the underlying principle (specific, frozen,
+resolvable) actually requires that narrowness: a composite identifier (a
+deployment manifest hash, a system-state snapshot ID referencing multiple
+independently-versioned services) satisfies "one canonical, resolvable
+identifier" just as well as a single commit SHA — it's still exactly one
+thing that resolves to exactly one specific state. The axiom holds; only
+the single given example was narrow enough to obscure that.
+
+> A Certification Boundary's canonical identifier MAY be composite — a
+> manifest, snapshot, or deployment descriptor referencing multiple
+> independently-versioned components — provided the composite itself
+> resolves to exactly one specific, canonical state. "One canonical
+> identifier" requires determinism, not a single repository or a single
+> commit.
+
+**Overall verdict on the axiom itself:** it survives. "A Certification
+Boundary identifies one specific, frozen, resolvable state" did not need
+to be abandoned or rebuilt for any of the five scenarios tested — three
+generalized immediately with no changes, two needed the *scope of what
+counts as state* clarified (runtime config, composite identifiers), not
+the underlying claim replaced. That's a materially different, and
+better, result than either extreme (the axiom holding with zero
+clarification needed anywhere, or the axiom actually breaking for modern
+deployment models) — it's the kind of result that suggests the axiom was
+well-chosen, not merely untested until now.
+
+Not yet written into `evidence.md` or `certification.md` — recorded here
+first, same discipline as everything else tonight.
