@@ -189,6 +189,16 @@ distinction would have mattered.
 Logged to [`roadmap.md`](../docs/roadmap.md) rather than written into
 `evidence.md` itself.
 
+**Design constraint added, citing DR-024 (2026-07-09):** whatever form
+Evidence Reuse eventually takes, it SHALL define objective, independently
+verifiable conditions under which prior evidence remains valid for a new
+Certification Boundary — not discretionary reviewer judgment ("nothing
+relevant changed"). DR-020's Boundary Drift rule already establishes
+evidence-boundary consistency as a global invariant that doesn't depend
+on any individual actor's judgment; a reuse mechanism built on subjective
+assessment would quietly reopen exactly the gap DR-020 closes. See DR-024
+for the multi-actor scenario that surfaced this constraint.
+
 ## DR-011 — Correction to DR-009: gate outcome model stays unified; Verifiable/Review distinguishes justification basis, not outcome eligibility (2026-07-09)
 
 DR-009 stated that Review Gates "never resolve to a Certified/Not-Certified
