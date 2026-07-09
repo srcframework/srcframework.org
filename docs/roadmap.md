@@ -33,6 +33,28 @@ implying broader adoption or maturity than actually exists:
 - No conformance process exists yet for a third party to credibly claim
   "this release conforms to SRCF."
 
+## Deferred concepts (proposed, not yet adopted)
+
+Ideas proposed during design work but explicitly not promoted to the
+specification, per the framework's own principle: don't generalize before
+repeated validation. Tracked here so they aren't lost, and so they aren't
+mistaken for adopted requirements. See
+[`decision-records.md`](../governance/decision-records.md) for the full
+reasoning behind each.
+
+- **Certification Classes (Bronze/Silver/Gold)** — DR-005. Both example
+  releases were certified as a single pass/fail-style outcome, not
+  against a tiered maturity model; no real release has yet needed a
+  tiered distinction.
+- **Evidence Governance** (per-gate evidence lifetimes, blast radius,
+  evidence reuse across certification cycles) — DR-010. One data point so
+  far (a single design session), not yet exercised across repeated
+  application.
+
+Promote to the specification only once a real release or certification
+cycle actually needs one of these — not because the idea is appealing on
+its own.
+
 ## Planned next steps
 
 1. Formal specification (`specification/srcf-v0.1.md`), precise enough
@@ -44,6 +66,23 @@ implying broader adoption or maturity than actually exists:
    generalize after repeated validation, not after two data points).
 4. Public specification review, once there's something concrete enough
    to review.
+
+**Specification Readiness Signal**, rather than a subjective judgment
+call or a rigid one-session rule: the initial normative specification
+draft is ready to begin when editorial review consistently concludes that
+new discussions primarily reaffirm, clarify, or refine existing decisions
+rather than introduce new *conceptual* decisions — not simply when a
+single session happens to add zero entries to
+[`decision-records.md`](../governance/decision-records.md).
+
+Not every new decision record indicates the model is still unstable. An
+editorial/process record (an ER-series rule — see DR-008, DR-017) is a
+different kind of growth than a conceptual one (DR-009, DR-014): the
+first is the governance process maturing, the second is the model still
+moving. Watch the conceptual ones. When those stop appearing and new
+architectural questions consistently resolve to "that's already covered"
+instead, the conceptual model has stabilized enough for normative
+drafting.
 
 ## Explicitly not planned yet
 
