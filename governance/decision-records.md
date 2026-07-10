@@ -1213,3 +1213,66 @@ claims and becoming an all-seeing inspector instead.
 
 Not yet written into `certification.md` — recorded here as an
 acknowledged, permanent limitation, not a defect awaiting a fix.
+
+## DR-030 — Compliance Theater attack: valid-but-useless certification via scope narrowing — real gap, closed by requiring explicit Deferred coverage (2026-07-09)
+
+**The attack:** construct a Certification that is procedurally perfect —
+precise Boundary, precise Scope, reproducible Evidence, correctly-resolved
+Outcomes, valid sign-off — while being useless as a trust signal, by
+narrowly selecting which Domains/Invariants get gated in the first place.
+A release touching payment-processing code gets certified only for
+"README exists" and "license file present" — every Gate honest, every
+SHALL satisfied, zero coverage of what actually changed and matters.
+
+**Checked against adopted text: not currently prevented.**
+`certification.md` requires Scope be stated "explicitly" (precision), not
+that it be comprehensive relative to what changed. DR-012's Domain
+traceability rules govern consistency between a Certification's
+*declared* Domain set and its Gates — but nothing requires the declared
+set itself to actually cover what's at risk. A Certification can
+legitimately declare only "Documentation" and "Deployment," never mention
+Security, and remain entirely self-consistent under every rule adopted so
+far.
+
+**Where a defense already exists — in the wrong document.** The Claude
+Code reference-implementation template (`portfolio_srcf_certification.md`,
+written earlier tonight, before this repository's decision records
+existed) already solved this for its own purposes: it requires
+risk-tiering changed files against a blast-radius diff from the prior
+Certification Boundary, so auth/crypto/licensing/connector/deployment
+changes always get full review depth. That mechanism has never been
+recorded in this repository's own rationale — it exists only downstream,
+in a reference implementation, not upstream in the specification-level
+thinking this file tracks.
+
+**Fix, composing an already-existing vocabulary word rather than
+inventing a new mechanism:** `certification.md` already has **Deferred**
+— "intentionally out of scope for this release, logged for a future
+one." The fix isn't a new Outcome or a new Domain rule; it's requiring
+that Domain omission go *through* Deferred, visibly, rather than
+happening silently by never declaring the Domain at all.
+
+> A Certification's declared Domain set SHALL account for every Domain
+> touched by changes since the prior Certification Boundary (per
+> blast-radius analysis against that boundary). A Domain touched by
+> change but excluded from certification SHALL appear as an explicit
+> Deferred Gate for that Domain, visible in the Certification Record —
+> never simply absent from the declared set.
+
+**Why this closes the attack without manufacturing false precision:**
+this doesn't require the certifier to certify everything — Deferred
+already exists precisely so a certifier can honestly say "not this
+release." What it removes is the silent option: choosing not to certify
+Security can no longer look identical, in the record, to Security never
+having been touched at all. A reader of the Certification Record can now
+tell the difference between "nothing here changed" and "something here
+changed and we chose not to certify it" — exactly the information
+Compliance Theater currently allows to be erased.
+
+**Relationship to DR-029:** a distinct attack surface. DR-029 was about
+gaming the *evidence* for a given Invariant once a Gate exists. This is
+about gaming *which* Gates get to exist in the first place — an earlier,
+more upstream point in the same pipeline.
+
+Not yet written into `certification.md` or `domains.md` — recorded here
+first, same discipline as everything else tonight.
