@@ -1276,3 +1276,92 @@ more upstream point in the same pipeline.
 
 Not yet written into `certification.md` or `domains.md` — recorded here
 first, same discipline as everything else tonight.
+
+## DR-031 — The Action/Artifact/Evidence chain: not every output qualifies (2026-07-10)
+
+**Proposed model:** three distinct concepts, currently conflated under the
+single term "Evidence."
+
+- **Action** — something that happens (running tests, a code review, a
+  deployment). Not evidence by itself; once over, it's a claim unless
+  something recorded it.
+- **Artifact** — the output an action produces (a log, a report, a
+  signed binary, a Slack message). *Potential* evidence — may or may not
+  qualify.
+- **Evidence** — an artifact that satisfies `evidence.md`'s existing test
+  ("something a third party could independently check and reach the same
+  conclusion from"), decomposed here into checkable properties:
+  authentic, attributable, relevant to the certification decision,
+  independently reviewable, and supports or refutes a specific claim.
+
+Chain: Action → Artifact → (evaluated against the criteria) → Evidence →
+Certification Decision. Not every artifact survives the evaluation step —
+a screenshot, an incomplete log, or a Slack message saying "tests passed"
+can exist without becoming evidence.
+
+**Correction made before recording, not after:** "attributable" cannot
+mean the same thing for both gate types without contradicting DR-009/
+DR-011. A JUnit XML report qualifies as evidence with zero human
+attribution — it's attributable to a pipeline run, not a person. DR-020's
+Reviewer Authority rule requires named-human attribution, but only for
+Review Gates. Applying "attributable" uniformly would quietly reintroduce
+a human-sign-off requirement onto Verifiable Gates, which DR-009/DR-011
+specifically established don't need one. Split accordingly:
+
+> **Attributable** means traceable to its source. For a Verifiable Gate,
+> the source is a process or system (a specific pipeline run, a specific
+> commit) — no human attribution required. For a Review Gate, the source
+> SHALL be a named, qualified reviewer, per DR-020.
+
+**Relationship to DR-029 (Goodhart's Law):** DR-029 found Goodhart-risk
+concentrates in broadly-scoped Invariants and in Review Gates. This model
+exposes a third pressure point: the Artifact→Evidence qualification step
+itself is gameable — an artifact can be constructed to technically pass
+the five criteria without genuinely reflecting the action it claims to
+document. Noted, not built out — a candidate extension of DR-029's
+"where the risk concentrates" finding, not a new mechanism.
+
+**Evidentiary weight:** a synthesis of already-adopted material
+(`evidence.md`'s existing evidence test, DR-020's attribution
+requirement), not a new mechanism requiring independent validation — same
+category as DR-016. The new contribution is naming "Artifact" as a
+distinct, missing middle term between a raw Action and qualifying
+Evidence.
+
+**Refined attribution wording**, same substance, cleaner generalization:
+
+> Evidence SHALL be attributable to the authoritative source appropriate
+> for the gate being evaluated. For a Verifiable Gate, the authoritative
+> source is the system, process, tool, or artifact that produced the
+> evidence. For a Review Gate, the authoritative source is the named,
+> qualified reviewer responsible for the assessment.
+
+**Each stage of the chain can fail independently**, which is the
+practical value of naming them separately rather than treating "no
+evidence" as one undifferentiated failure:
+
+| Stage | Example failure |
+|---|---|
+| Action | The penetration test was never run. |
+| Artifact | A scan report exists, but was generated against the wrong build. |
+| Evidence | The report may be genuine, but cannot be shown to tie to the release candidate being certified — a documentation/traceability gap, distinct from the artifact simply being wrong. |
+
+**Synthesis, connecting to DR-016 rather than standing alone — corrected
+before this record was even finished, not after:** DR-016 established
+*what* SRCF certifies — claims about a Certification Boundary, not the
+artifact, the action, or the evidence itself. An earlier draft of this
+line said "SRCF certifies evidence about actions," which makes Evidence
+the object of certification and contradicts DR-016, cited two paragraphs
+above in this same record. Corrected: evidence is not what gets
+certified — it's what supports or refutes the claims that do.
+
+> Evidence does not certify software. Evidence supports or refutes
+> claims. Claims describe the Certification Boundary. SRCF certifies
+> those claims.
+
+Full chain, DR-016 and DR-031 together: Action → Artifact → Evidence
+Qualification → Evidence → supports/refutes → Claims about the
+Certification Boundary → Certification Decision.
+
+Not yet written into `evidence.md` — recorded here first, same
+discipline as everything else tonight.
